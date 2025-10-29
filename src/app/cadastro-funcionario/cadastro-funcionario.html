@@ -35,8 +35,8 @@
     <select id="sexo" name="sexo" formControlName="sexo">
       <option value="Masculino">Masculino</option>
       <option value="Feminino">Feminino</option>
-      <option value="Outro">Outro</option></select
-    ><br /><br />
+      <option value="Outro">Outro</option></select>
+      <br /><br />
 
     <label for="dtNascimento">Data de Nascimento:</label>
     <input type="date" id="dtNascimento" name="dtNascimento" formControlName="dtNascimento"/><br /><br />
@@ -54,8 +54,22 @@
     <input type="number" id="valorPassagem" name="valorPassagem" step="0.01" formControlName="valorPassagem"/><br /><br />
 
     <label for="optouVT">Optou por VT?</label>
-    <input type="checkbox" id="optouVT" name="optouVT" formControlName="optouVT"/><br /><br />
-
+    <label for="">Sim</label>
+    <input
+      type="checkbox"
+      id="optouVT"
+      name="optouVT"
+      formControlName="optouVT"
+      value="true"
+    />
+    <label for="">Não</label>
+    <input
+      type="checkbox"
+      id="optouVT"
+      name="optouVT"
+      formControlName="optouVT"
+      value="false"
+    />
     <h3>Histórico de Cargos e Salários</h3>
     <label for="cargo">Cargo:</label>
     <input type="text" id="cargo" name="cargo" formControlName="cargo"/><br /><br />

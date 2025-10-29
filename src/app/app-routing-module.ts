@@ -8,6 +8,7 @@ import { Admin } from './admin/admin';
 import { Profile } from './profile/profile';
 import { Configuracoes } from './configuracoes/configuracoes';
 import { Detalhes } from './detalhes/detalhes';
+import { Atualizar } from './atualizar/atualizar';
 import { Card } from './card/card';
 
 const routes: Routes = [
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'lista', redirectTo: 'lista', pathMatch: 'full' },
   {path: 'login', component: Login},
   {path: 'detalhes/:id', component: Detalhes},
+  {path: 'atualizar/:id', component: Atualizar},
   {
     path: 'admin',
     component: Admin,

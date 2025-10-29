@@ -17,8 +17,17 @@
     </b >
 
   </mat-card-content>
-  <mat-card-actions>
-    <button class="button" (click)="deletarFuncionario(id)">DELETAR</button>
-    <button matButton>SHARE</button>
+  <mat-card-actions class="card-actions" align="end">
+    <button mat-stroked-button color="primary"
+            (click)="editar(id)" matTooltip="Editar funcionário">
+      <mat-icon>edit</mat-icon>
+      Editar
+    </button>
+
+    <button mat-raised-button color="warn"
+            (click)="deletarFuncionario(id)" matTooltip="Excluir funcionário">
+      <mat-icon>delete</mat-icon>
+      Excluir
+    </button>
   </mat-card-actions>
 </mat-card>

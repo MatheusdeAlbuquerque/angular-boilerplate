@@ -16,7 +16,10 @@ import { MatTableModule } from '@angular/material/table';
 import { Card } from './card/card';
 import { MatButtonModule } from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
-
+import { Atualizar } from './atualizar/atualizar';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule }    from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,8 @@ import {MatCardModule} from '@angular/material/card';
     Profile,
     Configuracoes,
     Detalhes,
-    Card 
+    Card,
+    Atualizar 
   ],
   imports: [
     BrowserModule,
@@ -37,7 +41,11 @@ import {MatCardModule} from '@angular/material/card';
     HttpClientModule,
     MatTableModule,
     MatButtonModule,
-    MatCardModule
+    MatCardModule,
+    MatButtonModule,
+    MatToolbarModule,
+    MatIconModule,
+    MatTooltipModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

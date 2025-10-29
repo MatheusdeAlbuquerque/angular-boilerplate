@@ -33,7 +33,7 @@ export class CadastroFuncionario {
       this.funcionariosService.postFuncionarios(this.formFuncionario.value).subscribe((data) => {
         console.log(data);
       })
-      this.router.navigate(['/lista-funcionarios']);
+      this.router.navigate(['/lista']);
     }
 
 }

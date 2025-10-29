@@ -1,5 +1,6 @@
-import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Funcionario } from '../services/funcionario';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-card',
@@ -10,7 +11,8 @@ import { Funcionario } from '../services/funcionario';
 })
 export class Card {
 
-  constructor(private funcionarios: Funcionario) {}
+  constructor(private funcionarios: Funcionario,  private route: Router,
+) { }
 
 
   @Input() id: string = '';
@@ -22,11 +24,13 @@ export class Card {
   @Input() optouVT: string = '';
 
 
-  deletarFuncionario(usuarioId: string){
+  deletarFuncionario(usuarioId: string) {
     this.funcionarios.deletarUserById(usuarioId).subscribe((data) => {
       console.log(data);
     })
   }
 
-
+  editar(usuarioId: string) {
+    this.route.navigate(['/atualizar', usuarioId]);
+  }
 }

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Funcionario } from '../services/funcionario';
-import {MatTableModule} from '@angular/material/table';
 
 
 @Component({
@@ -18,12 +17,28 @@ export class ListaFuncionarios implements OnInit {
   dataSource = [];
 
 
-  constructor(private funcionario: Funcionario, private router: Router) {
+  constructor(private funcionario: Funcionario, private router: Router,  private route: ActivatedRoute) {
   }
+
+  idUsuario: any = '';
+  usuario: any
+  
 
   ngOnInit(): void {
     this.getFuncionarios();
+    this.route.paramMap.subscribe(params => {
+      this.idUsuario = params.get('id');
+      this.getUserDetails(this.idUsuario);
+    });
   }
+
+getUserDetails(id: string) {
+    return this.funcionario.getUserById(id)
+      .subscribe((data: any) => {
+        this.usuario = data;
+      });
+  }
+
 
   funcionarios: any[] = [];
 
@@ -43,6 +58,7 @@ export class ListaFuncionarios implements OnInit {
     this.router.navigate(['/cadastrar']);
   }
 
+  
 
 
 

@@ -28,4 +28,8 @@ export class Funcionario {
   deletarUserById(id: string){
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+
+  atualizarUserById(id: string, dadosAtualizados: any){
+    return this.http.put(`${this.apiUrl}/${id}`, dadosAtualizados);
+  }
 }
